@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    /* color: var(--text-color); */
 }
 
 :root {
@@ -11,6 +12,11 @@
     --coral: #FF6B6B;
     --text-light: #E8E8F5;
     --text-muted: #A0A0B8;
+    --light-puple:#642362;
+    --dark-purple:#330031;
+    --text-color:#B13BFF;
+    --gradient:linear-gradient(135deg, var(--cosmic-purple),var(--text-color));
+ 
 }
 
 html {
@@ -19,7 +25,7 @@ html {
 
 body {
     font-family: 'Poppins', sans-serif;
-    background: var(--space-blue);
+    background: #330031;
     color: var(--text-light);
     overflow-x: hidden;
 }
@@ -54,7 +60,7 @@ body {
     font-family: 'Orbitron', monospace;
     font-size: 1.5rem;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--cosmic-purple), var(--neon-teal));
+    background: var(--gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 0 0 30px rgba(108, 99, 255, 0.5);
@@ -75,12 +81,12 @@ body {
 }
 
 .nav-links a:hover {
-    color: var(--neon-teal);
+    color: var(--cosmic-purple);
     text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
 }
 
 .nav-cta {
-    background: linear-gradient(135deg, var(--cosmic-purple), var(--neon-teal));
+    background:var(--gradient);
     padding: 0.8rem 1.5rem;
     border-radius: 50px;
     text-decoration: none;
@@ -103,7 +109,7 @@ body {
     justify-content: center;
     align-items: center;
     position: relative;
-    background: radial-gradient(ellipse at center, rgba(108, 99, 255, 0.1) 0%, var(--space-blue) 70%);
+    background: radial-gradient(ellipse at center, var(--light-puple) 0%,var(--dark-purple) 70%);
     overflow: hidden;
 }
 
@@ -186,17 +192,38 @@ body {
     max-width: 800px;
     padding: 0 2rem;
 }
-
 .hero h1 {
-    font-family: 'Orbitron', monospace;
-    font-size: clamp(2.5rem, 8vw, 5rem);
-    font-weight: 900;
-    background: linear-gradient(135deg, var(--cosmic-purple), var(--neon-teal), var(--coral));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 50px rgba(108, 99, 255, 0.5);
-    margin-bottom: 1rem;
-    line-height: 1.1;
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  background: linear-gradient(
+    270deg,
+    var(--text-color),
+    var(--cosmic-purple),
+    
+    var(--light-puple)
+  );
+  background-size: 400% 400%; /* make gradient bigger for movement */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 50px rgba(108, 99, 255, 0.5);
+  margin-bottom: 1rem;
+  line-height: 1.1;
+
+  /* Animation */
+  animation: gradient-shift 8s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .hero .subtext {
@@ -215,7 +242,7 @@ body {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--cosmic-purple), var(--neon-teal));
+    background: var(--gradient);
     color: white;
     padding: 1rem 2rem;
     border: none;
@@ -234,9 +261,9 @@ body {
 
 .btn-secondary {
     background: transparent;
-    color: var(--neon-teal);
+    color: white;
     padding: 1rem 2rem;
-    border: 2px solid var(--neon-teal);
+    border: 2px solid var(--light-puple);
     border-radius: 50px;
     font-weight: 600;
     text-decoration: none;
@@ -245,8 +272,8 @@ body {
 }
 
 .btn-secondary:hover {
-    background: var(--neon-teal);
-    color: var(--space-blue);
+    background: var(--gradient);
+    /* color: var(--space-blue); */
     box-shadow: 0 0 30px rgba(0, 245, 212, 0.5);
 }
 
@@ -310,19 +337,20 @@ body {
     background: linear-gradient(135deg, var(--cosmic-purple), var(--neon-teal));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: var(--text-color);
 }
 
 /* About Section */
 .about {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    /* grid-template-columns: 1fr 1fr; */
     gap: 4rem;
     align-items: center;
 }
 
 .about-content h3 {
     font-family: 'Orbitron', monospace;
-    color: var(--neon-teal);
+    color: var(--text-color);
     margin-bottom: 1rem;
     font-size: 1.5rem;
 }
@@ -438,6 +466,7 @@ body {
     overflow-x: auto;
     padding: 1rem 0;
     scroll-snap-type: x mandatory;
+    
 }
 
 .testimonial {
@@ -447,6 +476,7 @@ body {
     border-radius: 20px;
     border: 1px solid rgba(0, 245, 212, 0.2);
     scroll-snap-align: start;
+    color: var(--text-muted);
 }
 
 .testimonial-avatar {
